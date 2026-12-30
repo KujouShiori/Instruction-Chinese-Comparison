@@ -36,6 +36,7 @@ public abstract class CommandListMixin implements CandidateLayout.Owner {
     @Shadow @Final private class_327 field_21600;
     @Shadow @Final @Mutable private int field_21604;
     @Shadow @Final private boolean field_21605;
+    @Shadow public abstract void method_23920(boolean narrate);
     @Unique private CandidateLayout zhcommandhints$columns;
     @Unique private CommandScope zhcommandhints$commandScope;
 
@@ -68,13 +69,16 @@ public abstract class CommandListMixin implements CandidateLayout.Owner {
         if (field_21599 == null) return;
         String contents = field_21599.method_1882();
         if (!ClientCommandHints.accepts(contents)) return;
+        int cursor = field_21599.method_1881();
+        if (cursor < 1 || cursor > contents.length()) cursor = contents.length();
         List<Suggestion> suggestions = new ArrayList<>();
-        for (ClientCommandHints.Candidate candidate : ClientCommandHints.matches(contents, field_21599.method_1881())) {
+        for (ClientCommandHints.Candidate candidate : ClientCommandHints.matches(contents, cursor)) {
             suggestions.add(new Suggestion(
                     com.mojang.brigadier.context.StringRange.between(candidate.start(), candidate.end()),
                     candidate.text()));
         }
         field_21611 = CompletableFuture.completedFuture(Suggestions.create(contents, suggestions));
+        method_23920(false);
     }
 
     @Redirect(method = "method_23920(Z)V",
