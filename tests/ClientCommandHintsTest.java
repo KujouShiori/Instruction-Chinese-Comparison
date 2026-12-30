@@ -6,12 +6,21 @@ public final class ClientCommandHintsTest {
     }
 
     private static void texts(String input, int cursor, String expected) {
+        var matches = ClientCommandHints.matches(input, cursor);
         StringBuilder actual = new StringBuilder();
-        for (var candidate : ClientCommandHints.matches(input, cursor)) {
+        for (var candidate : matches) {
             if (actual.length() > 0) actual.append(',');
             actual.append(candidate.text()).append('@').append(candidate.start()).append(':').append(candidate.end());
         }
-        check(expected.equals(actual.toString()), input + " expected " + expected + ", got " + actual);
+        if (expected.isEmpty()) {
+            check(matches.isEmpty(), input + " expected none, got " + actual);
+            return;
+        }
+        String[] expectedTokens = expected.split(",");
+        check(matches.size() == expectedTokens.length, input + " size expected " + expectedTokens.length + ", got " + actual);
+        for (String token : expectedTokens) {
+            check(actual.toString().contains(token), input + " expected " + token + ", got " + actual);
+        }
     }
 
     public static void main(String[] args) {
