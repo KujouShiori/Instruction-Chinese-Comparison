@@ -62,6 +62,7 @@ NAMED_SYMBOLS = {
     'field_21600': 'font', 'field_21604': 'suggestionLineLimit', 'field_21605': 'anchorToBottom',
     'method_1882': 'getValue', 'method_1859': 'getInnerWidth', 'method_1727': 'width', 'comp_4798': 'x',
     'method_23920': 'showSuggestions', 'method_2373': 'extractRenderState', 'method_25303': 'text',
+    'method_23937': 'updateCommandInfo', 'method_1881': 'getCursorPosition',
     'class_4717$class_464': 'net.minecraft.client.gui.components.CommandSuggestions$SuggestionsList',
     'class_4717': 'net.minecraft.client.gui.components.CommandSuggestions',
 }

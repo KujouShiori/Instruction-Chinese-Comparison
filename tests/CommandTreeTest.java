@@ -26,6 +26,10 @@ public final class CommandTreeTest {
         check(filtered.rows().get(1).path() == null && filtered.rows().get(2).path() == null, "context rows are not extra matches");
         check(filtered.rows().getLast().path().equals("time set day"), "filter reveals deep match");
         check(expanded.equals(CommandTree.view(paths, p -> true, false, toggled)), "expansion restored");
+        var clientView = CommandTree.view(Set.of("fc", "fc add", "pm"),
+                p -> true, true, new HashSet<String>());
+        check(clientView.rows().stream().anyMatch(row -> row.text().equals("#fc")), "hash display");
+        check(clientView.rows().stream().anyMatch(row -> row.text().equals("#pm")), "hash display pm");
         System.out.println("CommandTreeTest passed");
     }
 }

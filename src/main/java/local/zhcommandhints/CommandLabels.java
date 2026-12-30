@@ -96,7 +96,7 @@ public final class CommandLabels {
     }
 
     public static String translation(String original, int start, String input, CommandScope scope) {
-        if (!input.startsWith("/") || start < 1 || start > input.length()) return null;
+        if ((!input.startsWith("/") && !input.startsWith("#")) || start < 1 || start > input.length()) return null;
         String customLabel = custom().lookup(original, start, input);
         if (customLabel != null) return customLabel;
         if (scope.start() > 1 && start >= scope.start() && scope.input().equals(input)) {

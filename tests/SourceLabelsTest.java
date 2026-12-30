@@ -37,6 +37,8 @@ public final class SourceLabelsTest {
         root("upnp", "LAN World Plug-n-Play");
         root("uuidfixer", "LAN World Plug-n-Play");
         root("config", "Forge Config API Port");
+        root("fc", "Tweakeroo");
+        root("pm", "Litematica");
 
         label(CommandProfile.get("@/c2me", null), "C2ME 区块引擎");
         label(CommandProfile.get("compute/default", null), "默认位置计算");
@@ -46,6 +48,12 @@ public final class SourceLabelsTest {
         label(CommandProfile.get("voxy/import/current", null), "导入当前世界");
         label(CommandProfile.get("uuidfixer/default-online", null), "设置默认正版验证策略");
         label(CommandProfile.get("@/display", null), "Dream Displays 显示器");
+        label(CommandProfile.get("@/fc", null), "FreeCam 预设");
+        label(CommandProfile.get("fc/add", null), "添加预设");
+        label(CommandProfile.get("fc/del_all", null), "删除全部预设");
+        label(CommandProfile.get("@/pm", null), "放置管理器");
+        label(CommandProfile.get("pm/ci", null), "区块加载调试");
+        label(CommandProfile.get("pm/rb", null), "重建区块");
         System.out.println("SourceLabelsTest passed");
     }
 }

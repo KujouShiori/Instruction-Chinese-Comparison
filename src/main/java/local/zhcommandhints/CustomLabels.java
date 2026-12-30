@@ -138,7 +138,7 @@ final class CustomLabels {
 
     static String normalize(String path) {
         String normalized = path.strip();
-        if (normalized.startsWith("/")) normalized = normalized.substring(1);
+        if (normalized.startsWith("/") || normalized.startsWith("#")) normalized = normalized.substring(1);
         normalized = normalized.replaceAll(" +", " ").toLowerCase(Locale.ROOT);
         if (normalized.startsWith("minecraft:")) normalized = normalized.substring("minecraft:".length());
         return normalized;

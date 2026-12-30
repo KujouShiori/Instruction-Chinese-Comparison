@@ -87,7 +87,9 @@ final class CustomLabelsScreen extends class_437 {
         int rightHalf = (rightWidth - 4) / 2;
         var connection = field_22787.method_1562();
         connected = connection != null;
-        gamePaths = connected ? CommandCatalog.paths(connection.method_2886().getRoot()) : Set.of();
+        Set<String> paths = new TreeSet<>(connected ? CommandCatalog.paths(connection.method_2886().getRoot()) : Set.of());
+        for (String path : ClientCommandHints.paths()) paths.add(path);
+        gamePaths = paths;
         text("搜索指令或中文", leftX, 25, leftWidth, 256, query).method_1863(value -> {
             query = value;
             offset = 0;
@@ -161,6 +163,7 @@ final class CustomLabelsScreen extends class_437 {
             if (filter == Filter.UNTRANSLATED && e.translation() != null) return false;
             if (filter == Filter.CUSTOM && !e.custom()) return false;
             return needle.isEmpty() || ("/" + path).toLowerCase(Locale.ROOT).contains(needle)
+                    || ("#" + path).toLowerCase(Locale.ROOT).contains(needle)
                     || CommandTree.source(path).label().toLowerCase(Locale.ROOT).contains(needle)
                     || (e.translation() != null && e.translation().toLowerCase(Locale.ROOT).contains(needle));
         }, filtering(), toggled);
@@ -248,11 +251,16 @@ final class CustomLabelsScreen extends class_437 {
         editing = true;
         selection = entry;
         if (entry != null) focusedRow = "p:" + entry.path();
-        command.method_1852(entry == null ? "" : "/" + entry.path());
+        command.method_1852(entry == null ? "" : displayPath(entry.path()));
         chinese.method_1852(entry == null || entry.translation() == null ? "" : entry.translation());
         report("", false);
         updateEditor();
         updateRows();
+    }
+
+    private static String displayPath(String path) {
+        String root = path.split(" ", 2)[0];
+        return (ClientCommandHints.isRoot(root) ? "#" : "/") + path;
     }
 
     private void updateEditor() {

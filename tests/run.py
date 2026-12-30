@@ -6,7 +6,7 @@ import shutil
 from uuid import uuid4
 
 root = Path(__file__).resolve().parents[1]
-sources = ['CommandProfile', 'AmsNames', 'CommandSources', 'CommandTree', 'RowPages', 'CustomLabels']
+sources = ['CommandProfile', 'AmsNames', 'CommandSources', 'ClientCommandHints', 'CommandTree', 'RowPages', 'CustomLabels']
 tests = sorted((root / 'tests').glob('*Test.java'))
 java = root / 'src/main/java/local/zhcommandhints'
 classpath = str(root / 'src/main/resources')

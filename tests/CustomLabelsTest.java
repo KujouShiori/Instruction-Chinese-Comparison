@@ -32,5 +32,12 @@ public final class CustomLabelsTest {
             }
         }
         System.out.println("CustomLabelsTest passed");
+        var clientFile = dir.resolve("client.tsv");
+        var client = new CustomLabels(clientFile);
+        String clientKey = client.put(null, "#fc add", "添加预设");
+        if (!"fc add".equals(clientKey) || !"添加预设".equals(client.entries().get("fc add"))) {
+            throw new AssertionError("hash path");
+        }
+        if (!"添加预设".equals(client.lookup("add", 4, "#fc "))) throw new AssertionError("hash lookup");
     }
 }

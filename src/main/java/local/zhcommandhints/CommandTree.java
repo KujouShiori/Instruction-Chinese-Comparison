@@ -52,7 +52,8 @@ final class CommandTree {
             boolean group = depth == 0;
             boolean branch = !children.isEmpty();
             boolean expanded = branch && (filtering || (group != toggled.contains(id)));
-            rows.add(new Row(id, depth == 1 ? "/" + text : text, path, depth, group, branch,
+            String title = depth == 1 ? (ClientCommandHints.isRoot(text) ? "#" : "/") + text : text;
+            rows.add(new Row(id, title, path, depth, group, branch,
                     expanded, entries - (path == null ? 0 : 1)));
             if (expanded) children.values().forEach(child -> child.flatten(rows, depth + 1, filtering, toggled));
         }

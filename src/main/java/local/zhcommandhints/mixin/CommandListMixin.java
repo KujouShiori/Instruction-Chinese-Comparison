@@ -3,8 +3,10 @@ package local.zhcommandhints.mixin;
 import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.suggestion.Suggestion;
 import com.mojang.brigadier.suggestion.Suggestions;
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import local.zhcommandhints.CandidateLayout;
+import local.zhcommandhints.ClientCommandHints;
 import local.zhcommandhints.CommandLabels;
 import local.zhcommandhints.CommandScope;
 import local.zhcommandhints.HintSettings;
@@ -55,9 +57,23 @@ public abstract class CommandListMixin implements CandidateLayout.Owner {
         HintSettings settings = HintSettings.get();
         field_21604 = settings.suggestionRows(field_21598.field_22790);
         String contents = field_21599.method_1882();
-        if (!settings.twoColumns() || !contents.startsWith("/")) return;
+        if (!settings.twoColumns() || !(contents.startsWith("/") || contents.startsWith("#"))) return;
         zhcommandhints$columns = CandidateLayout.measure(field_21600, suggestions.getList(), contents,
                 Math.min(field_21599.method_1859(), field_21598.field_22789 - 6), zhcommandhints$scope());
+    }
+
+    @Inject(method = "method_23937()V", at = @At("RETURN"), require = 1)
+    private void zhcommandhints$clientSuggestions(CallbackInfo callback) {
+        if (field_21599 == null) return;
+        String contents = field_21599.method_1882();
+        if (!ClientCommandHints.accepts(contents)) return;
+        List<Suggestion> suggestions = List.of();
+        for (ClientCommandHints.Candidate candidate : ClientCommandHints.matches(contents, field_21599.method_1881())) {
+            suggestions.add(new Suggestion(
+                    com.mojang.brigadier.context.StringRange.between(candidate.start(), candidate.end()),
+                    candidate.text()));
+        }
+        field_21611 = CompletableFuture.completedFuture(Suggestions.create(contents, suggestions));
     }
 
     @Redirect(method = "method_23920(Z)V",
@@ -72,10 +88,10 @@ public abstract class CommandListMixin implements CandidateLayout.Owner {
             require = 1, allow = 1)
     private String zhcommandhints$measureName(Suggestion suggestion) {
         if (zhcommandhints$columns != null) return suggestion.getText();
-        String input = field_21610 == null ? "" : field_21610.getReader().getString();
+        String contents = field_21610 == null ? field_21599.method_1882() : field_21610.getReader().getString();
         String text = suggestion.getText();
         return CommandLabels.format(text, CommandLabels.translation(text, suggestion.getRange().getStart(),
-                input, zhcommandhints$scope()), HintSettings.order());
+                contents, zhcommandhints$scope()), HintSettings.order());
     }
 }
 
