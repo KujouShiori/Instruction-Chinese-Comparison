@@ -3,6 +3,7 @@ package local.zhcommandhints.mixin;
 import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.suggestion.Suggestion;
 import com.mojang.brigadier.suggestion.Suggestions;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import local.zhcommandhints.CandidateLayout;
@@ -67,7 +68,7 @@ public abstract class CommandListMixin implements CandidateLayout.Owner {
         if (field_21599 == null) return;
         String contents = field_21599.method_1882();
         if (!ClientCommandHints.accepts(contents)) return;
-        List<Suggestion> suggestions = List.of();
+        List<Suggestion> suggestions = new ArrayList<>();
         for (ClientCommandHints.Candidate candidate : ClientCommandHints.matches(contents, field_21599.method_1881())) {
             suggestions.add(new Suggestion(
                     com.mojang.brigadier.context.StringRange.between(candidate.start(), candidate.end()),
