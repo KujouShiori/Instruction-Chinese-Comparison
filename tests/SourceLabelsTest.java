@@ -54,6 +54,11 @@ public final class SourceLabelsTest {
         label(CommandProfile.get("@/pm", null), "放置管理器");
         label(CommandProfile.get("pm/ci", null), "区块加载调试");
         label(CommandProfile.get("pm/rb", null), "重建区块");
+        label(CommandProfile.get("@/gamemode", null), "切换游戏模式");
+        label(CommandProfile.get("@/gamerule", null), "游戏规则");
+        label(CommandProfile.get("gamerule/limited_crafting", null), "限制合成");
+        label(CommandProfile.get("gamerule/spawn_monsters", null), "生成怪物");
+        label(CommandProfile.get("gamerule/spawn_mobs", null), "生成生物");
         System.out.println("SourceLabelsTest passed");
     }
 }

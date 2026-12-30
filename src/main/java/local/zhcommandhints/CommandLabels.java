@@ -134,6 +134,10 @@ public final class CommandLabels {
             case "we" -> "worldedit";
             default -> words[0];
         };
+        if (words.length > 1 && words[0].equals("gamerule")) {
+            int colon = words[1].indexOf(':');
+            if (colon > 0) words[1] = words[1].substring(colon + 1);
+        }
         if (words.length > 1 && (words[0].equals("player") || words[0].equals("playeraction"))) words[1] = "*";
         if (words.length == 3 && words[0].equals("player")
                 && (words[2].equals("attack") || words[2].equals("use") || words[2].equals("jump"))) {
